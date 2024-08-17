@@ -4,7 +4,7 @@ server:
 spring:
   #数据库的连接信息
   datasource:
-    driver-class-name: com.mysql.jdbc.Driver
+    driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://localhost:3306/takeout
     username: root
     password: 123456
@@ -13,6 +13,30 @@ spring:
     multipart:
       max-request-size: 100MB
       max-file-size: 10MB
+  #配置邮箱发送验证码的参数
+  mail:
+    port: 465
+    host: smtp.qq.com
+    protocol: smtp
+    username: 2913278634@qq.com
+    password: otzgyivehqrddeca
+    properties:
+      mail:
+        #配置SSL,加密工厂
+        smtp:
+          auth: true
+          ssl:
+            #本地测试,先放开ssl
+            enable: true
+            required: false
+            #发给linux用户设置协议
+            #protocols: TLSv1.2
+            #socketFactory:
+             # class: com.sun.mail.util.MailSSLSocketFactory
+              #fallback: false
+        debug: true
+
+
 
 #Mybatis配置
 mybatis:
@@ -22,9 +46,11 @@ mybatis:
 
 #配置阿里云OSS
 aliyun:
-  oss:
-    endpoint: https://oss-cn-beijing.aliyuncs.com
-    accessKeyId: LTAI5tA1nNWQj92yV9xzPL8e
-    accessKeySecret: cwxGMzgMkajlDNBVdyrotSjORpAG9i
-    bucketName: hyhstudy
+    oss:
+      endpoint: https://oss-cn-beijing.aliyuncs.com
+      accessKeyId: LTAI5tA1nNWQj92yV9xzPL8e
+      accessKeySecret: cwxGMzgMkajlDNBVdyrotSjORpAG9i
+      bucketName: hyhstudy
+
+
 

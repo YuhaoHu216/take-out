@@ -1,0 +1,99 @@
+package hu.takeout.service.impl;
+
+import hu.takeout.mapper.UserMapper;
+import hu.takeout.pojo.UserParam;
+import hu.takeout.pojo.User;
+import hu.takeout.service.UserService;
+import hu.takeout.utils.MailUtil;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
+import java.util.Objects;
+
+@Service
+public class UserServiceImpl implements UserService {
+
+    @Autowired
+    private UserMapper userMapper;
+
+    //用户注册
+    @Override
+    public boolean register(UserParam userParam) {
+        //注册验证码状态是0
+        String state = "0";
+        //获取邮箱验证码
+        String email = userParam.getEmail();
+        String verifyCode = userMapper.getCodeByEmail(email,state);
+
+        //获取表单中提交的验证信息
+        String code = userParam.getCode();
+
+        //验证
+        if (email == null || email.isEmpty()) {
+            return false;
+        }else if(!Objects.equals(verifyCode, code)) {
+            return false;
+        }
+        User user = new User(userParam.getUsername(),userParam.getPassword(),userParam.getEmail());
+
+        userMapper.insertUser(user);
+        //发送邮件并在一定时间后删除
+        /*
+
+        待解决
+         */
+        return true;
+    }
+
+    @Override
+    public boolean login(String email, String password) {
+        User user = userMapper.queryByEmail(email);
+
+        if(!user.getPassword().equals(password)) {
+            return false;
+        }
+        return true;
+    }
+
+    //发送邮件并在一定时间删除验证码
+
+    @Autowired
+    private MailUtil mailUtil;
+
+    //存注册的验证码
+    @Override
+    public boolean sendRegisterEmail(String email) {
+        //注册验证码状态为0
+        String state = "0";
+        LocalDateTime time = LocalDateTime.now();
+        Integer verifyCode =  mailUtil.sendEmail(email,state);
+        userMapper.saveVerifyCode(email,time,verifyCode,state);
+        return true;
+    }
+
+    //登录邮箱验证
+    @Override
+    public boolean loginEmail(String email,String verifyCode) {
+        //登录验证码状态是1
+        String state = "1";
+        //获取数据库中存储的验证码
+        String code = userMapper.getCodeByEmail(email,state);
+        if(!Objects.equals(verifyCode, code)) {
+            return false;
+        }
+        return true;
+    }
+
+    //存登录的验证码
+    @Override
+    public void sendLoginEmail(String email) {
+        //登录验证码状态为1
+        String state = "1";
+        LocalDateTime time = LocalDateTime.now();
+        Integer verifyCode =  mailUtil.sendEmail(email,state);
+        userMapper.saveVerifyCode(email,time,verifyCode,state);
+        ;
+    }
+}
