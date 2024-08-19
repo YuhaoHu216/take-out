@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="hu.takeout.mapper.OrdersMapper">
+    <update id="updateOrder">
+        update orders
+        <set>
+            <if test="username != null and username != ''">
+                username = #{username},
+            </if>
+            <if test="dishName != null and dishName != ''">
+                dish_name = #{dishName},
+            </if>
+            <if test="phone != null and phone != ''">
+                phone = #{phone},
+            </if>
+            <if test="address != null and address != ''">
+                address = #{address},
+            </if>
+            <if test="quantity != null and quantity != ''">
+                quantity = #{quantity},
+            </if>
+            <if test="state != null and state != ''">
+                state = #{state}
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+    <select id="selectOrder">
+        select * from orders
+        <where>
+            <if test="id != null and id != ''">
+                id = #{id}
+            </if>
+            <if test="username != null and username != ''">
+                and username like concat('%',#{username},'%')
+            </if>
+            <if test="dishName != null and dishName != ''">
+                and dish_name like concat('%',#{dishName},'%')
+            </if>
+            <if test="state != null and state != ''">
+                and state = #{state}
+            </if>
+        </where>
+    </select>
+</mapper>

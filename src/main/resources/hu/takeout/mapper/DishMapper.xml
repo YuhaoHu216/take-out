@@ -13,7 +13,10 @@
                 price = #{price},
             </if>
             <if test="image != null and image != ''">
-                image = #{image}
+                image = #{image},
+            </if>
+            <if test="state != null and state != ''">
+                state = #{image}
             </if>
         </set>
         where id = #{id}
@@ -29,6 +32,9 @@
             </if>
             <if test="price != null and price != ''">
                 and price = #{price}
+            </if>
+            <if test="state != null and state != ''">
+                state = #{state}
             </if>
         </where>
     </select>
