@@ -6,13 +6,19 @@ import hu.takeout.pojo.User;
 import hu.takeout.service.UserService;
 import hu.takeout.utils.MailUtil;
 
+import hu.takeout.utils.TimeTask;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.lang.module.Configuration;
 import java.time.LocalDateTime;
 import java.util.Objects;
+import java.util.Timer;
+import java.util.TimerTask;
 
 @Service
+@Slf4j
 public class UserServiceImpl implements UserService {
 
     @Autowired
@@ -61,15 +67,33 @@ public class UserServiceImpl implements UserService {
 
     @Autowired
     private MailUtil mailUtil;
+    @Autowired
+    private TimeTask timeTask;
+
 
     //存注册的验证码
     @Override
+
     public boolean sendRegisterEmail(String email) {
         //注册验证码状态为0
         String state = "0";
         LocalDateTime time = LocalDateTime.now();
         Integer verifyCode =  mailUtil.sendEmail(email,state);
         userMapper.saveVerifyCode(email,time,verifyCode,state);
+        log.info("发送的邮箱:{},验证码:{}",email,verifyCode);
+        //错误情况,new一个timeTask会中断注入,导致mapper为null
+
+//        Timer timer = new Timer();
+//        TimeTask timeTask = new TimeTask();
+//        timeTask.setEmail(email);
+//        timeTask.setState(state);
+//        timer.schedule(timeTask,2000L);
+
+        //定时删除存入数据库的验证码
+        timeTask.setEmail(email);
+        timeTask.setState(state);
+        Timer timer = new Timer();
+        timer.schedule(timeTask,5 * 1000L);
         return true;
     }
 
@@ -94,6 +118,10 @@ public class UserServiceImpl implements UserService {
         LocalDateTime time = LocalDateTime.now();
         Integer verifyCode =  mailUtil.sendEmail(email,state);
         userMapper.saveVerifyCode(email,time,verifyCode,state);
-        ;
+        //定时删除存入数据库的验证码
+        timeTask.setEmail(email);
+        timeTask.setState(state);
+        Timer timer = new Timer();
+        timer.schedule(timeTask,5 * 1000L);
     }
 }

@@ -5,8 +5,10 @@ import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
+import org.springframework.stereotype.Repository;
 
 import java.time.LocalDateTime;
+
 
 @Mapper
 public interface UserMapper {
@@ -26,5 +28,8 @@ public interface UserMapper {
     @Select("select code from verify_code where email = #{email} and state = #{state}")
     String getCodeByEmail(String email,String state);
 
+    //根据邮箱和登录注册状态自动删除验证码
+    @Delete("delete from verify_code where email = #{email} and state = #{state}")
+    void deleteCodeByEmail(String email, String state);
 
 }

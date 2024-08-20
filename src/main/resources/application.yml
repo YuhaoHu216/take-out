@@ -45,12 +45,19 @@ mybatis:
     map-underscore-to-camel-case: true
 
 #配置阿里云OSS
+#aliyun:
+#    oss:
+#      endpoint: https://oss-cn-beijing.aliyuncs.com
+#      accessKeyId: LTAI5tEbH9m7XzEExGkkX8MY
+#      accessKeySecret: bGdCjnYVXCZvbEIu8Hex6x112RVAnY
+#      bucketName: hyhtakeout
+#配置阿里云OSS
 aliyun:
-    oss:
-      endpoint: https://oss-cn-beijing.aliyuncs.com
-      accessKeyId: LTAI5tA1nNWQj92yV9xzPL8e
-      accessKeySecret: cwxGMzgMkajlDNBVdyrotSjORpAG9i
-      bucketName: hyhstudy
+  oss:
+    endpoint: https://oss-cn-beijing.aliyuncs.com
+    accessKeyId: LTAI5tA1nNWQj92yV9xzPL8e
+    accessKeySecret: cwxGMzgMkajlDNBVdyrotSjORpAG9i
+    bucketName: hyhstudy
 
 
 
