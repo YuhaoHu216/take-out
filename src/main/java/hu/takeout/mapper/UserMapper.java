@@ -17,7 +17,7 @@ public interface UserMapper {
     //添加用户
     void insertUser(User user);
 
-    //通过邮箱查找用户
+    //通过邮箱和密码查找用户
     User queryByEmail(String email);
 
     //存验证码
@@ -32,4 +32,11 @@ public interface UserMapper {
     @Delete("delete from verify_code where email = #{email} and state = #{state}")
     void deleteCodeByEmail(String email, String state);
 
+    //添加地址
+    @Insert("insert into address set email = #{email},address = #{address}")
+    void addAddress(String email, String address);
+
+    //删除地址
+    @Delete("delete from address where address = #{address}")
+    void deleteAddress(String address);
 }

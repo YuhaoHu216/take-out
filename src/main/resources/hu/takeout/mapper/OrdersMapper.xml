@@ -3,7 +3,7 @@
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="hu.takeout.mapper.OrdersMapper">
-    <update id="updateOrder">
+    <update id="updateOrder" parameterType="hu.takeout.pojo.Orders" >
         update orders
         <set>
             <if test="username != null and username != ''">
@@ -27,7 +27,7 @@
         </set>
         where id = #{id}
     </update>
-    <select id="selectOrder">
+    <select id="selectOrder" resultType="hu.takeout.pojo.Orders">
         select * from orders
         <where>
             <if test="id != null and id != ''">

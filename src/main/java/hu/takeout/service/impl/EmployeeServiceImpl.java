@@ -32,4 +32,13 @@ public class EmployeeServiceImpl implements EmployeeService {
         Employee e = employeeMapper.selectEmployee(employee);
         return e;
     }
+
+    @Override
+    public Boolean adminLogin(String account, String password) {
+        String password1 = employeeMapper.adminLogin(account);
+        if(password1.equals(password)){
+            return true;
+        }
+        return false;
+    }
 }

@@ -8,20 +8,18 @@ import hu.takeout.service.DishService;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.ibatis.annotations.Insert;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @Slf4j
+@CrossOrigin
 public class DishController {
 
     @Autowired
     private DishService dishService;
 
     //菜品的增删改查
-    @GetMapping("takeout/dish/add")
+    @PostMapping("takeout/dish/add")
     public Result addDish(@RequestBody Dish dish) {
         log.info("新增菜品,{}",dish);
         dishService.addDish(dish);
@@ -33,13 +31,13 @@ public class DishController {
         dishService.deleteDish(id);
         return Result.success();
     }
-    @GetMapping("takeout/dish/update")
+    @PostMapping("takeout/dish/update")
     public Result updateDish(@RequestBody Dish dish) {
         log.info("修改菜品,{}",dish);
         dishService.updateDish(dish);
         return Result.success();
     }
-    @GetMapping("takeout/dish/select")
+    @PostMapping("takeout/dish/select")
     public Result selectDish(@RequestParam(defaultValue = "1") Integer page,
                              @RequestParam(defaultValue = "5") Integer pageSize,
                              @RequestBody Dish dish) {

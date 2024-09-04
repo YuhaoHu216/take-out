@@ -14,5 +14,6 @@ public class Orders {
     private String phone;
     private String address;
     private Integer quantity;
+    //订单状态,1表示还未送到,2表示已收到
     private Integer state;
 }

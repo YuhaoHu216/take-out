@@ -18,4 +18,10 @@ public interface UserService {
 
     //发送登录验证码
     void sendLoginEmail(String email);
+
+    //新增地址
+    void addAddress(String email, String address);
+
+    //删除地址
+    void deleteAddress(String address);
 }

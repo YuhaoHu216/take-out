@@ -16,12 +16,12 @@
                 image = #{image},
             </if>
             <if test="state != null and state != ''">
-                state = #{image}
+                state = #{state}
             </if>
         </set>
         where id = #{id}
     </update>
-    <select id="selectDish">
+    <select id="selectDish" resultType="hu.takeout.pojo.Dish">
         select * from dish
         <where>
             <if test="id != null and id != ''">

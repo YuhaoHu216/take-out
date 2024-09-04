@@ -12,4 +12,6 @@ public interface EmployeeService {
     void updateEmployee(Employee employee);
 
     Employee selectEmployee(Employee employee);
+
+    Boolean adminLogin(String account, String password);
 }

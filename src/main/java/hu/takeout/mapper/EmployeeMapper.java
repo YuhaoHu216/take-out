@@ -4,6 +4,7 @@ import hu.takeout.pojo.Employee;
 import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Select;
 
 @Mapper
 public interface EmployeeMapper {
@@ -21,4 +22,8 @@ public interface EmployeeMapper {
 
     //查询员工
     Employee selectEmployee(Employee employee);
+
+    //老板登录
+    @Select("select password from admin where account = #{account}")
+    String adminLogin(String account);
 }

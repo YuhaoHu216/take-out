@@ -7,6 +7,7 @@ import hu.takeout.service.UserService;
 import hu.takeout.utils.MailUtil;
 
 import hu.takeout.utils.TimeTask;
+import hu.takeout.utils.TimeTask1;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -45,11 +46,7 @@ public class UserServiceImpl implements UserService {
         User user = new User(userParam.getUsername(),userParam.getPassword(),userParam.getEmail());
 
         userMapper.insertUser(user);
-        //发送邮件并在一定时间后删除
-        /*
 
-        待解决
-         */
         return true;
     }
 
@@ -67,6 +64,8 @@ public class UserServiceImpl implements UserService {
 
     @Autowired
     private MailUtil mailUtil;
+    @Autowired
+    private TimeTask1 timeTask1;
     @Autowired
     private TimeTask timeTask;
 
@@ -89,11 +88,17 @@ public class UserServiceImpl implements UserService {
 //        timeTask.setState(state);
 //        timer.schedule(timeTask,2000L);
 
-        //定时删除存入数据库的验证码
-        timeTask.setEmail(email);
-        timeTask.setState(state);
-        Timer timer = new Timer();
-        timer.schedule(timeTask,5 * 1000L);
+//        //定时删除存入数据库的验证码
+//        timeTask.setEmail(email);
+//        timeTask.setState(state);
+//
+//        Timer timer = new Timer();
+//        timer.schedule(timeTask,5 * 1000L);
+        //调用工具类中的方法将验证码定时删除
+        timeTask1.setState(state);
+        timeTask1.setEmail(email);
+        timeTask1.startTimer();
+
         return true;
     }
 
@@ -104,10 +109,7 @@ public class UserServiceImpl implements UserService {
         String state = "1";
         //获取数据库中存储的验证码
         String code = userMapper.getCodeByEmail(email,state);
-        if(!Objects.equals(verifyCode, code)) {
-            return false;
-        }
-        return true;
+        return Objects.equals(verifyCode, code);
     }
 
     //存登录的验证码
@@ -119,9 +121,18 @@ public class UserServiceImpl implements UserService {
         Integer verifyCode =  mailUtil.sendEmail(email,state);
         userMapper.saveVerifyCode(email,time,verifyCode,state);
         //定时删除存入数据库的验证码
-        timeTask.setEmail(email);
-        timeTask.setState(state);
-        Timer timer = new Timer();
-        timer.schedule(timeTask,5 * 1000L);
+        timeTask1.setState(state);
+        timeTask1.setEmail(email);
+        timeTask1.startTimer();
+    }
+
+    @Override
+    public void addAddress(String email, String address) {
+        userMapper.addAddress(email,address);
+    }
+
+    @Override
+    public void deleteAddress(String address) {
+        userMapper.deleteAddress(address);
     }
 }

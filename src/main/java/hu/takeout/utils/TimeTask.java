@@ -7,6 +7,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.util.Timer;
 import java.util.TimerTask;
 
 
@@ -26,13 +27,11 @@ public class TimeTask extends TimerTask {
 
 
     public TimeTask() {
-        this.email = email;
-        this.state = state;
+
     }
     @Override
     public void run() {
             log.info("要删除的邮箱:{},验证码类型:{}", email,state);
             userMapper.deleteCodeByEmail(email,state);
     }
-
 }
