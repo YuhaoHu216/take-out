@@ -30,13 +30,13 @@ public class TimeTask1 {
         this.task = new TimerTask() {
             @Override
             public void run() {
-                // 代码逻辑
+
                 log.info("要删除的邮箱:{},验证码类型:{}", email,state);
                 userMapper.deleteCodeByEmail(email,state);
 
             }
         };
-        // 每隔1秒执行一次task
+        // 两分钟后删除
         this.timer.schedule(this.task, 2 * 60 * 1000);
     }
 

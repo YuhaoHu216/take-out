@@ -34,7 +34,7 @@
                 and price = #{price}
             </if>
             <if test="state != null and state != ''">
-                state = #{state}
+                and state = #{state}
             </if>
         </where>
     </select>

@@ -13,4 +13,5 @@ public class Dish {
     private int price;
     private String image;
     private int state;
+    private int quantity;
 }

@@ -9,6 +9,7 @@ import hu.takeout.service.OrdersService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -19,7 +20,8 @@ public class OrdersServiceImpl implements OrdersService {
 
     @Override
     public void addOrder(Orders order) {
-        ordersMapper.addOrder(order);
+        LocalDateTime time = LocalDateTime.now();
+        ordersMapper.addOrder(order,time);
     }
 
     @Override
